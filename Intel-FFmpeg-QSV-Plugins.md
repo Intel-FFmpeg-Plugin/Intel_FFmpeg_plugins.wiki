@@ -6,7 +6,7 @@ With this repo, you can get the following benefits:
 1. Older version support, such as 2.6.3 
 1. Performance tuning; 
 1. Enabled more QSV features: HW Video processing acceleration (vpp filters), mjpeg_qsv, etc. 
-1. Support QSV features continuously with the development of Intel Processor Graphics Technology	
+1. Support QSV features continuously along with the development of Intel Processor Graphics Technology	
 
 
 ## Prerequisite
