@@ -1,9 +1,58 @@
 ## Introduction
-    Intel Quick Sync Video refers to the dedicated media processing capabilities of Intel Processor Graphics Technology.     The searchable processor specification list at http://ark.intel.com is the authoritative site for intel processor capabilities. Intel Media Server Studio (https://software.intel.com/en-us/intel-media-server-studio/details) used with the latest Intel® platforms enables development of awe-inspiring and visually enriching media solutions and readies the industry for these challenges. QSV transcode acceleration on Linux systems are enabled from FFMPEG 2.8 and forward.
-    In this repo, you can get the following benefits before they are ready in community:
-*         older version support, such as 2.6.3 
-*         Performance tunning; 
-*         Enabled more QSV features: HW Video processing acceleration (vpp filters), mjpeg_qsv, etc. 
-*         Support QSV features continuouly with the development of Intel Processor Graphics Technology	
+   Intel Quick Sync Video refers to the dedicated media processing capabilities of Intel Processor Graphics Technology. The searchable processor specification list at http://ark.intel.com is the authoritative site for intel processor capabilities. Intel Media Server Studio (https://software.intel.com/en-us/intel-media-server-studio/details) used with the latest Intel® platforms enables development of awe-inspiring and visually enriching media solutions and readies the industry for these challenges. QSV transcode acceleration on Linux systems are enabled from FFMPEG 2.8 and forward.
+
+In this repo, you can get the following benefits before they are ready in community:
+
+1. Older version support, such as 2.6.3 
+1. Performance tunning; 
+1. Enabled more QSV features: HW Video processing acceleration (vpp filters), mjpeg_qsv, etc. 
+1. Support QSV features continuouly with the development of Intel Processor Graphics Technology	
 
 
+## Prerequisite
+    You must have Intel Processor integrated with Intel GEN graphics
+	
+    Intel Media Server Studio must be installed
+        Get MSS from https://software.intel.com/en-us/intel-media-server-studio
+        Install MSS referring to the documentation in the installation package
+		
+    copy the mediasdk header files to include/mfx
+        mkdir /opt/intel/mediasdk/include/mfx 
+        cp /opt/intel/mediasdk/include/*.h /opt/intel/mediasdk/include/mfx 
+   
+    provide a libmfx.pc file.  
+        Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already findable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
+    example libmfx.pc file
+            prefix=/opt/intel/mediasdk
+            exec_prefix=/opt/intel/mediasdk/
+            libdir=${prefix}/lib/lin_x64/
+            includedir=${prefix}/include/
+            Name: libmfx
+            Description: mfx
+            Version: 1.0.0
+            Cflags: -I${includedir} 
+            Libs: -L${libdir} -lmfx -ldl -lstdc++ -lrt -lva -lva-drm
+            Libs.private: -lstdc++ -ldl
+
+## Build
+    Get FFMPEG source code:
+	    To get full features of QSV so far, you can check out the following branches in this repo: qsv-2.6.3, qsv-2.8.1, qsv-3.2.2
+		
+    Configure FFMPEG with "--enable-libmfx --enable-nonfree" to enable QSV when building FFMPEG; for example:
+	
+    #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-memalign-hack --enable-gpl 
+    #make -j4
+    #sudo make install
+
+## Usage
+### Examples without hwcontext enabled (Before FFMPEG 3.x) 
+	    Example 1:
+            ffmpeg –c:v h264_qsv –i input.file –b:v 2M -preset veryfast –c:v h264_qsv out.file 
+        Example 2:
+            ffmpeg -vcodec h264_qsv -i input.file -vcodec h264_qsv -vb 550k -acodec copy -vf "movie=04.png[wm];[0:v][wm]vpp=framerate=23:w=960:h=540:overlay_type=1:overlay_pixel_alpha=1:overlay_x=main_w*0.975-overlay_w:overlay_y=main_h*0.025:overlay_w=96:overlay_h=27" -force_key_frames "expr:gte(t,n_forced*3)" -f flv -vframes 1000 -y out.file
+    
+### Examples with hwcontext enabled (after FFMPEG 3.x)
+        Example 1:
+            ffmpeg -hwaccel qsv -c:v h264_qsv -i input.file -b:v 2M -preset veryfast -c:v h264_qsv out.file
+        Example 2:
+            ffmpeg -hwaccel qsv -c:v h264_qsv -i input.file -c:v h264_qsv -vb 550k -c:a copy -vf "vpp_qsv=framerate=23:w=960:h=540[v];movie=04.png,hwupload,format=qsv[wm];[v][wm]overlay_qsv=x=W*0.975-overlay_iw:y=H*0.025:w=96:h=27" -f flv -vframes 1000 -y out.file
