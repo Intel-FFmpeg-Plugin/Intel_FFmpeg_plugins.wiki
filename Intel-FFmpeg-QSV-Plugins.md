@@ -40,7 +40,7 @@ With this repo, you can get the following benefits:
 		
     Configure FFMPEG with "--enable-libmfx --enable-nonfree" to enable QSV when building FFMPEG; for example:
 	
-    #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-memalign-hack --enable-gpl 
+    #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-gpl 
     #make -j4
     #sudo make install
 
