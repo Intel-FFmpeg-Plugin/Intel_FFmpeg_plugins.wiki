@@ -22,7 +22,7 @@ With this repo, you can get the following benefits:
    
    provide a libmfx.pc file.  
         Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already findable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
-   example libmfx.pc file
+      example libmfx.pc file
             prefix=/opt/intel/mediasdk
             exec_prefix=/opt/intel/mediasdk/
             libdir=${prefix}/lib/lin_x64/
@@ -45,9 +45,9 @@ With this repo, you can get the following benefits:
 		
    Configure FFMPEG with "--enable-libmfx --enable-nonfree" to enable QSV when building FFMPEG; for example:
 	
-   #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-gpl 
-   #make -j4
-   #sudo make install
+      #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-gpl 
+      #make -j4
+      #sudo make install
 
 ## Usage
 ### Examples without hwcontext enabled (Before FFMPEG 3.x) 
