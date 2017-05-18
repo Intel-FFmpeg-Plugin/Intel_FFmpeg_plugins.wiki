@@ -37,8 +37,8 @@ With this repo, you can get the following benefits:
 ## Build
     Get FFMPEG source code:
 	    To get full features of QSV so far, you can check out the following branches in this repo: qsv-2.6.3, qsv-2.8.1, qsv-3.2.2
-     git clone https://github.com/Intel-FFmpeg-Plugin/Intel_FFmpeg_plugins.git
-     git checkout origin/qsv-3.2.2 –b 3.2.2
+            _git clone https://github.com/Intel-FFmpeg-Plugin/Intel_FFmpeg_plugins.git_
+            _git checkout origin/qsv-3.2.2 –b 3.2.2_
 
 		
     Configure FFMPEG with "--enable-libmfx --enable-nonfree" to enable QSV when building FFMPEG; for example:
