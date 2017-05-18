@@ -10,19 +10,21 @@ With this repo, you can get the following benefits:
 
 
 ## Prerequisite
-   You must have Intel Processor integrated with Intel GEN graphics
+### You must have Intel Processor integrated with Intel GEN graphics
 	
-   Intel Media Server Studio must be installed
-        Get MSS from https://software.intel.com/en-us/intel-media-server-studio
-        Install MSS referring to the documentation in the installation package
+### Intel Media Server Studio must be installed
+    Get MSS from https://software.intel.com/en-us/intel-media-server-studio
+    Install MSS referring to the documentation in the installation package
 		
-   copy the mediasdk header files to include/mfx
-        mkdir /opt/intel/mediasdk/include/mfx 
-        cp /opt/intel/mediasdk/include/*.h /opt/intel/mediasdk/include/mfx 
+### Copy the mediasdk header files to include/mfx
+    mkdir /opt/intel/mediasdk/include/mfx 
+    cp /opt/intel/mediasdk/include/*.h /opt/intel/mediasdk/include/mfx 
    
-   provide a libmfx.pc file.  
-        Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already findable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
-      example libmfx.pc file
+### Provide a libmfx.pc file.  
+
+   Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already searchable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
+
+    example libmfx.pc file
             prefix=/opt/intel/mediasdk
             exec_prefix=/opt/intel/mediasdk/
             libdir=${prefix}/lib/lin_x64/
