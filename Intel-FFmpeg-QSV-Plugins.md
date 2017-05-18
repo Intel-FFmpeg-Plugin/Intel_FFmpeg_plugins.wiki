@@ -53,13 +53,15 @@ With this repo, you can get the following benefits:
       #sudo make install
 
 ## Usage
-### Examples without hwcontext enabled (Before FFMPEG 3.x) 
+   FFmpeg command for qsv accelerator has some difference with FFmpeg 3.x after hwcontext is introduced. The following are some examples
+ 
+### Command for branch: qsv-2.6.3, qsv-2.8.1  
     Example 1:
             ffmpeg –c:v h264_qsv –i input.file –b:v 2M -preset veryfast –c:v h264_qsv out.file 
     Example 2:
             ffmpeg -vcodec h264_qsv -i input.file -vcodec h264_qsv -vb 550k -acodec copy -vf "movie=04.png[wm];[0:v][wm]vpp=framerate=23:w=960:h=540:overlay_type=1:overlay_pixel_alpha=1:overlay_x=main_w*0.975-overlay_w:overlay_y=main_h*0.025:overlay_w=96:overlay_h=27" -force_key_frames "expr:gte(t,n_forced*3)" -f flv -vframes 1000 -y out.file
     
-### Examples with hwcontext enabled (after FFMPEG 3.x)
+### Command for branch: qsv-3.2.2
     Example 1:
             ffmpeg -hwaccel qsv -c:v h264_qsv -i input.file -b:v 2M -preset veryfast -c:v h264_qsv out.file
     Example 2:
