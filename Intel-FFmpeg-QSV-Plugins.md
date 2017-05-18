@@ -26,16 +26,16 @@ With this repo, you can get the following benefits:
 
    libmfx.pc example:
 
-            prefix=/opt/intel/mediasdk
-            exec_prefix=/opt/intel/mediasdk/
-            libdir=${prefix}/lib/lin_x64/
-            includedir=${prefix}/include/
-            Name: libmfx
-            Description: mfx
-            Version: 1.0.0
-            Cflags: -I${includedir} 
-            Libs: -L${libdir} -lmfx -ldl -lstdc++ -lrt -lva -lva-drm
-            Libs.private: -lstdc++ -ldl
+        prefix=/opt/intel/mediasdk
+        exec_prefix=/opt/intel/mediasdk/
+        libdir=${prefix}/lib/lin_x64/
+        includedir=${prefix}/include/
+        Name: libmfx
+        Description: mfx
+        Version: 1.0.0
+        Cflags: -I${includedir} 
+        Libs: -L${libdir} -lmfx -ldl -lstdc++ -lrt -lva -lva-drm
+        Libs.private: -lstdc++ -ldl
 
 ## Build
    Get FFMPEG source code. To get full features of QSV, you can check out the following branches in this repo: qsv-2.6.3, qsv-2.8.1, qsv-3.2.2
