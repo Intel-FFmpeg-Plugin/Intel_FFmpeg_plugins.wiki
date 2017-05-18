@@ -24,7 +24,8 @@ With this repo, you can get the following benefits:
 
    Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already searchable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
 
-    example libmfx.pc file
+   libmfx.pc example:
+
             prefix=/opt/intel/mediasdk
             exec_prefix=/opt/intel/mediasdk/
             libdir=${prefix}/lib/lin_x64/
@@ -37,9 +38,9 @@ With this repo, you can get the following benefits:
             Libs.private: -lstdc++ -ldl
 
 ## Build
-   Get FFMPEG source code:
-
-       To get full features of QSV so far, you can check out the following branches in this repo: qsv-2.6.3, qsv-2.8.1, qsv-3.2.2
+   Get FFMPEG source code. To get full features of QSV, you can check out the following branches in this repo: qsv-2.6.3, qsv-2.8.1, qsv-3.2.2
+   
+   Example: get qsv-3.2.2 code
 
        git clone https://github.com/Intel-FFmpeg-Plugin/Intel_FFmpeg_plugins.git
        git checkout origin/qsv-3.2.2 –b 3.2.2
