@@ -17,10 +17,10 @@ Overview
 FFmpeg-VAAPI consists in a collection of VAAPI based encoders, decode hwaccels, filters and 
 FEI (Flexible Encoding Interface)(ToDo) for FFmpeg.
 
-VAAPI requires suitable hardware and software support. Intel platforms use the iHD driver 
+VAAPI requires suitable hardware and software support. Intel platforms use the **iHD** driver 
 developed by Intel VPG. It works on all recent Intel chips with a graphics core built-in 
 to the processor. The development is strongly tied to the development of libva/UMD/VPG Driver itself. 
 
-FFmpeg VAAPI both support use the i965 driver developed by Intel SSG/OTC. It works on all recent Intel chips 
+FFmpeg VAAPI both support use the **[i965](https://github.com/01org/intel-vaapi-driver)** driver developed by Intel SSG/OTC. It works on all recent Intel chips 
 with a graphics core built-in to the processor.
 
