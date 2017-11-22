@@ -11,7 +11,9 @@ With this repo, you can get the following benefits:
 
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
-    MSS has recommended OS version and support specific hardware. Please refer media_server_studio_getting_started_guide.pdf in MSS release package. You can get the recommended CentOS image from http://archive.kernel.org/centos-vault/ download the ISO and make an USB-installer. 
+    MSS has recommended OS version and support specific hardware. 
+    Please refer media_server_studio_getting_started_guide.pdf in MSS release package. 
+    You can get the recommended CentOS image from http://archive.kernel.org/centos-vault/ download the ISO and make an USB-installer. 
     For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on BDW and SKL(not support KBL).
 
 ### Intel Media Server Studio must be installed
