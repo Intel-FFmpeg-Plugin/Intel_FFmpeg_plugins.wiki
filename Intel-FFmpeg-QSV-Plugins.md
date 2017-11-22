@@ -11,23 +11,25 @@ With this repo, you can get the following benefits:
 
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
-
-    MSS has recommended OS version and support specific hardware.
-    Please refer media_server_studio_getting_started_guide.pdf in MSS release package. 
-    CentOS image can be got from http://archive.kernel.org/centos-vault/. 
-    For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on SKL(KBL unsupported).
+MSS has recommended OS version and support specific hardware.
+Please refer media_server_studio_getting_started_guide.pdf in MSS release package. 
+CentOS image can be got from http://archive.kernel.org/centos-vault/. 
+For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on SKL(KBL unsupported).
 
 ### Intel Media Server Studio must be installed
     Get MSS from https://software.intel.com/en-us/intel-media-server-studio
     Install MSS referring to the documentation in the installation package
-		
+
+### Get the Dependencies		
+    Following https://trac.ffmpeg.org/wiki/CompilationGuide/Centos to get the dependencies.
+ 
 ### Copy the mediasdk header files to include/mfx
     mkdir /opt/intel/mediasdk/include/mfx 
     cp /opt/intel/mediasdk/include/*.h /opt/intel/mediasdk/include/mfx 
-   
+
 ### Provide a libmfx.pc file.  
 
-   Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already searchable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path.
+   Same search rules apply as for other pkg-config configurations. A good place to start is the same directory as an already searchable config like libdrm.pc, but the PKG_CONFIG_PATH environment variable can be used to customize the search path (export PKG_CONFIG_PATH= $location:$PKG_CONFIG_PATH, replace the "$location" with the path of libmfx.pc).
 
    libmfx.pc example:
 
