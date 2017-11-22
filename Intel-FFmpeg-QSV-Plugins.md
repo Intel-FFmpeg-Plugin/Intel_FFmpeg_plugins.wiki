@@ -11,6 +11,7 @@ With this repo, you can get the following benefits:
 
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
+
     MSS has recommended OS version and support specific hardware.
     Please refer media_server_studio_getting_started_guide.pdf in MSS release package. 
     CentOS image can be got from http://archive.kernel.org/centos-vault/. 
