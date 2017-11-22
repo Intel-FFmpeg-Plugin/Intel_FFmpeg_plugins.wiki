@@ -1,5 +1,5 @@
 ## Introduction
-   Intel Quick Sync Video refers to the dedicated media processing capabilities of Intel Processor Graphics Technology. The searchable processor specification list at http://ark.intel.com is the authoritative site for intel processor capabilities. Intel Media Server Studio (https://software.intel.com/en-us/intel-media-server-studio/details) used with the latest Intel® platforms enables development of awe-inspiring and visually enriching media solutions and readies the industry for these challenges. QSV transcode acceleration on Linux systems are enabled from FFMPEG 2.8 and forward.
+   Intel Quick Sync Video refers to the dedicated media processing capabilities of Intel Processor Graphics Technology. The searchable processor specification list at http://ark.intel.com is the authoritative site for intel processor capabilities. Intel Media Server Studio(aslo named intel MSS, https://software.intel.com/en-us/intel-media-server-studio/details) used with the latest Intel® platforms enables development of awe-inspiring and visually enriching media solutions and readies the industry for these challenges. QSV transcode acceleration on Linux systems are enabled from FFMPEG 2.8 and forward.
 
 With this repo, you can get the following benefits:
 
@@ -11,7 +11,9 @@ With this repo, you can get the following benefits:
 
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
-	
+    MSS has recommended OS version and support specific hardware. Please refer media_server_studio_getting_started_guide.pdf in MSS release package. You can get the recommended CentOS image from http://archive.kernel.org/centos-vault/ download the ISO and make an USB-installer. 
+    For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on BDW and SKL(not support KBL).
+
 ### Intel Media Server Studio must be installed
     Get MSS from https://software.intel.com/en-us/intel-media-server-studio
     Install MSS referring to the documentation in the installation package
