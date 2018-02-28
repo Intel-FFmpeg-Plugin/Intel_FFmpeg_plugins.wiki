@@ -29,12 +29,11 @@ Some extra steps are needed to make FFmpeg work against MediaSDK.
 ```
 # mkdir -p /opt/intel/mediasdk/include/mfx/
 # cp /opt/intel/mediasdk/include/*.h /opt/intel/mediasdk/include/mfx/
-# mv /opt/intel/mediasdk/lib/lin_x64/pkgconfig/mfx.pc /opt/intel/mediasdk/lib/lin_x64/pkgconfig/libmfx.pc
 ```
 You also need to make `pkg_config` can find `libmfx.pc` through:
-`export PKG_CONFIG_PATH=/opt/intel/mediasdk/lib/lin_x64/pkgconfig/:$PKG_CONFIG_PATH`
+`export PKG_CONFIG_PATH=/opt/intel/mediasdk/lib/pkgconfig/:$PKG_CONFIG_PATH`
 And make sure msdk could find libmfxhw64.so by:
-`export LD_LIBRARY_PATH=/opt/intel/mediasdk/lib64/:$LD_LIBRARY_PATH`
+`export LD_LIBRARY_PATH=/opt/intel/mediasdk/lib/:$LD_LIBRARY_PATH`
 
 ## Build Intel_FFmpeg_plugins
 Follow the [FFmpeg compilation guide](https://trac.ffmpeg.org/wiki/CompilationGuide) to build it.
