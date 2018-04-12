@@ -8,9 +8,6 @@ With this repo, you can get the following benefits:
 1. Enabled more QSV features: HW Video processing acceleration (vpp filters), mjpeg_qsv, etc. 
 1. Support QSV features continuously along with the development of Intel Processor Graphics Technology	
 
-## Reporting a security issue
-   Please mail to secure-opensource@intel.com directly for security issue
-
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
 MSS has recommended OS version and support specific hardware.
@@ -60,6 +57,9 @@ For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on
       #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-gpl 
       #make -j4
       #sudo make install
+
+## Reporting a security issue
+   Please mail to secure-opensource@intel.com directly for security issue
 
 ## Usage
    FFmpeg command for qsv accelerator has some difference with FFmpeg 3.x after hwcontext is introduced. The following are some examples
