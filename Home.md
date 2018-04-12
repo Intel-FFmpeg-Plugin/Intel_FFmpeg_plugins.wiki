@@ -8,6 +8,8 @@ With this repo, you can get the following benefits:
 1. Enabled more QSV features: HW Video processing acceleration (vpp filters), mjpeg_qsv, etc. 
 1. Support QSV features continuously along with the development of Intel Processor Graphics Technology	
 
+## Reporting a security issue
+   Please mail to secure-opensource@intel.com directly for security issue
 
 ## Prerequisite
 ### You must have Intel Processor integrated with Intel GEN graphics
