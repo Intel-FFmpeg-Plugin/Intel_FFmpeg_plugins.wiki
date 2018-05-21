@@ -52,9 +52,9 @@ For 2017 R3 MSS release, it is highly recommend CentOS 7.3.1611 and installed on
        git checkout origin/qsv-3.2.2 –b 3.2.2
 
 		
-   Configure FFMPEG with "--enable-libmfx --enable-nonfree" to enable QSV when building FFMPEG; for example:
+   Configure FFMPEG with "--enable-libmfx" to enable QSV when building FFMPEG; for example:
 	
-      #./configure --prefix=/usr --libdir=/usr/lib64 --enable-nonfree --enable-static --enable-libmfx --enable-gpl 
+      #./configure --enable-libmfx
       #make -j4
       #sudo make install
 
