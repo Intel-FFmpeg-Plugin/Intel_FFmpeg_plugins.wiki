@@ -36,8 +36,10 @@ And make sure msdk could find libmfxhw64.so by:
 `export LD_LIBRARY_PATH=/opt/intel/mediasdk/lib/:$LD_LIBRARY_PATH`
 
 ## Build Intel_FFmpeg_plugins
-Follow the [FFmpeg compilation guide](https://trac.ffmpeg.org/wiki/CompilationGuide) to build it.
-Besides software dependencies, you also need some third-party libraries (at least NASM&Yasm is needed).
-Please make sure add `--enable-libmfx` during configure.
+Configure FFMPEG with "--enable-libmfx" to enable QSV when building FFMPEG; for example:
+
+`./configure --enable-mfx && make -j4`
+
+If it is your first time to build ffmpeg, we may need to refer the [FFmpeg compilation guide](https://trac.ffmpeg.org/wiki/CompilationGuide) to fix some dependencies (but please don't reinstall an old version libva via apt-get libva-dev).
 After compilation, you can play with FFmpeg/QSV.
 
