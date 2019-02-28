@@ -15,6 +15,8 @@ You can try below command to find the files and check them.
 `locate libva.so`
 `locate libva.pc`
 
+And you can try below command to find the installed package and remove it. ` dpkg -S /path_to_libva.so` `sudo apt-get remove package_name_just_queried`
+
 ## get libva-utils:
 
 Fetch the code [libva-utils](https://github.com/01org/libva-utils).
