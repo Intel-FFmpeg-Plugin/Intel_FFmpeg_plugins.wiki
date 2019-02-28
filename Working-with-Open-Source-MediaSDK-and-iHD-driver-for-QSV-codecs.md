@@ -9,6 +9,12 @@ or configuring the build script to override it.
 E.g. on Ubuntu, you can use below command to overwrite installed libva package.
 `./configure --prefix=/usr --libdir=/usr/lib/x86_64-linux-gnu/`
 
+You can try below command to find the files and check them.
+`sudo updatedb`
+`locate va.h`
+`locate libva.so`
+`locate libva.pc`
+
 ## get libva-utils:
 
 Fetch the code [libva-utils](https://github.com/01org/libva-utils).
